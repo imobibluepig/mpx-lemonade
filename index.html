@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MPX Lemonade — Limonada do Henrique Provenzano</title>
+  <meta name="description" content="Site de vendas de limonada artesanal do Henrique Provenzano, 9 anos, com a marca MPX." />
+  <style>
+    :root{
+      --mpx-orange:#ff6a00; /* laranja MPX */
+      --mpx-dark:#111827;   /* quase preto */
+      --bg:#0b0c10;
+      --card:#141821;
+      --radius:18px;
+      --shadow:0 10px 30px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu; color:#e5e7eb; background:linear-gradient(180deg,#0b0c10 0%, #0e1117 60%, #111827 100%);}    
+    a{color:var(--mpx-orange);text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{position:sticky;top:0;backdrop-filter:blur(8px);background:rgba(11,12,16,.6);border-bottom:1px solid rgba(255,255,255,.06);z-index:10}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:conic-gradient(from 210deg at 50% 50%, #ffa057, var(--mpx-orange) 40%, #ff4d00 80%, #ffa057);color:white;font-weight:900;box-shadow:var(--shadow)}
+    .brand h1{font-size:18px;margin:0}
+    .tag{font-size:12px;opacity:.8}
+    .cta{display:flex;gap:10px;align-items:center}
+    .btn{appearance:none;border:0;border-radius:14px;padding:12px 16px;cursor:pointer;font-weight:700;box-shadow:var(--shadow);transition:.2s transform, .2s opacity;background:var(--mpx-orange);color:#1b1b1b}
+    .btn.secondary{background:#222735;color:#e5e7eb}
+    .btn:active{transform:translateY(1px)}
+    .hero{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center;padding:36px 0}
+    .hero h2{font-size:44px;line-height:1.05;margin:0}
+    .hero p{color:#cbd5e1;font-size:18px}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .card .content{padding:20px}
+    .badges{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+    .badge{background:#1e293b;padding:6px 10px;border-radius:999px;font-size:12px;border:1px solid rgba(255,255,255,.08)}
+    .grid{display:grid;gap:18px}
+    .menu{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .menu .item img{width:100%;height:150px;object-fit:cover;border-radius:16px 16px 0 0}
+    .price{color:#fef3c7;font-weight:800}
+    .order{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .stack{display:grid;gap:10px}
+    label{font-size:13px;color:#cbd5e1}
+    select,input,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #2a3142;background:#0f1320;color:#e5e7eb}
+    .totals{display:flex;align-items:center;justify-content:space-between;border-top:1px dashed rgba(255,255,255,.2);padding-top:12px;margin-top:8px}
+    .line{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+    .muted{color:#94a3b8}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:#0f1320;border:1px solid #263047}
+    .pill small{opacity:.8}
+    .flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .footer{padding:28px 0;color:#9ca3af;font-size:14px}
+    .credits{opacity:.7}
+    .notice{background:#2b1d0e;border:1px solid rgba(255,255,255,.1);padding:10px 12px;border-radius:12px;color:#fcd34d}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;}
+    @media (max-width: 900px){.hero{grid-template-columns:1fr}.order{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden>MPX</div>
+        <div>
+          <h1>MPX Lemonade</h1>
+          <div class="tag">Limonada artesanal do Henrique Provenzano (9 anos)</div>
+        </div>
+      </div>
+      <div class="cta">
+        <button class="btn" onclick="document.getElementById('pedido').scrollIntoView({behavior:'smooth'})">Fazer pedido</button>
+        <a class="btn secondary" href="#cardapio">Cardápio</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h2>Refrescante, honesta e <span style="color:var(--mpx-orange)">feita em casa</span>.</h2>
+        <p>Todo copo ajuda o Henrique a aprender sobre empreendedorismo, atendimento e finanças. Você toma uma limonada top e ainda apoia um pequeno grande empresário. 🍋🚀</p>
+        <div class="badges">
+          <span class="badge">Suco de limão natural</span>
+          <span class="badge">Sem corantes artificiais</span>
+          <span class="badge">Marca MPX</span>
+          <span class="badge">Entrega local</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="content">
+          <div class="flex" style="justify-content:space-between">
+            <div class="pill"><strong>Hoje</strong> <small id="hoje"></small></div>
+            <div class="pill"><strong>PIX</strong> <small>copia e cola</small></div>
+          </div>
+          <div style="margin-top:12px" class="muted">Horário sugerido: 10h–18h (ajuste abaixo)</div>
+          <div class="totals" style="margin-top:10px">
+            <div>Meta do dia</div>
+            <div><strong id="metaDia">R$ 150,00</strong></div>
+          </div>
+          <div class="line muted" style="margin-top:6px"><span>Vendido hoje</span><span id="vendidoHoje">R$ 0,00</span></div>
+          <div class="line muted"><span>Progresso</span><span id="prog">0%</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cardapio" class="grid menu">
+      <article class="card item">
+        <img alt="Limonada tradicional" src="https://images.unsplash.com/photo-1524594154908-edd0a0448a5f?q=80&w=1200&auto=format&fit=crop"/>
+        <div class="content">
+          <h3>Tradicional</h3>
+          <p class="muted">Clássica, equilibrada e muito refrescante.</p>
+          <div class="price">R$ 6 (300ml) • R$ 9 (500ml) • R$ 16 (1L)</div>
+        </div>
+      </article>
+      <article class="card item">
+        <img alt="Limonada de morango" src="https://images.unsplash.com/photo-1497531551123-2722c5a36947?q=80&w=1200&auto=format&fit=crop"/>
+        <div class="content">
+          <h3>Morango</h3>
+          <p class="muted">Doce na medida, com morangos frescos.</p>
+          <div class="price">R$ 8 (300ml) • R$ 12 (500ml) • R$ 22 (1L)</div>
+        </div>
+      </article>
+      <article class="card item">
+        <img alt="Limonada de maracujá" src="https://images.unsplash.com/photo-1612542944034-5f4a0a1055c7?q=80&w=1200&auto=format&fit=crop"/>
+        <div class="content">
+          <h3>Maracujá</h3>
+          <p class="muted">Cítrica e perfumada, campeã de pedidos.</p>
+          <div class="price">R$ 8 (300ml) • R$ 12 (500ml) • R$ 22 (1L)</div>
+        </div>
+      </article>
+      <article class="card item">
+        <img alt="Limonada com hortelã" src="https://images.unsplash.com/photo-1510627498534-cf7e9002facc?q=80&w=1200&auto=format&fit=crop"/>
+        <div class="content">
+          <h3>Hortelã</h3>
+          <p class="muted">Toque de menta para gelar até pensamento.</p>
+          <div class="price">R$ 7 (300ml) • R$ 11 (500ml) • R$ 20 (1L)</div>
+        </div>
+      </article>
+    </section>
+
+    <section id="pedido" class="card" style="margin-top:26px">
+      <div class="content">
+        <h3>Monte seu pedido</h3>
+        <div class="order">
+          <div class="stack">
+            <div>
+              <label for="nome">Seu nome</label>
+              <input id="nome" placeholder="Ex.: Maria"/>
+            </div>
+            <div class="flex">
+              <div style="flex:1">
+                <label for="sabor">Sabor</label>
+                <select id="sabor">
+                  <option value="Tradicional">Tradicional</option>
+                  <option value="Morango">Morango</option>
+                  <option value="Maracujá">Maracujá</option>
+                  <option value="Hortelã">Hortelã</option>
+                </select>
+              </div>
+              <div style="flex:1">
+                <label for="tamanho">Tamanho</label>
+                <select id="tamanho">
+                  <option value="300">300 ml</option>
+                  <option value="500">500 ml</option>
+                  <option value="1000">1 litro</option>
+                </select>
+              </div>
+              <div style="max-width:130px">
+                <label for="qtd">Qtd</label>
+                <input id="qtd" type="number" min="1" value="1" />
+              </div>
+            </div>
+            <div class="flex">
+              <div class="stack" style="flex:1">
+                <label for="acucar">Açúcar</label>
+                <select id="acucar">
+                  <option>Normal</option>
+                  <option>Pouco açúcar</option>
+                  <option>Sem açúcar</option>
+                  <option>Adoçante</option>
+                </select>
+              </div>
+              <div class="stack" style="flex:1">
+                <label for="gelo">Gelo</label>
+                <select id="gelo">
+                  <option>Normal</option>
+                  <option>Gelo extra</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn" onclick="adicionar()">Adicionar ao carrinho</button>
+          </div>
+
+          <div class="stack">
+            <div class="pill"><strong>Carrinho</strong> <small id="itensCount">0 itens</small></div>
+            <div id="lista" class="stack"></div>
+            <div class="totals">
+              <div class="muted">Subtotal</div>
+              <div id="subtotal"><strong>R$ 0,00</strong></div>
+            </div>
+
+            <!-- PIX copia-e-cola dinâmico -->
+            <div id="pixBox" class="stack card" style="padding:12px">
+              <div class="content" style="padding:0">
+                <h4 style="margin:0 0 6px 0">PIX (dinâmico pelo valor do carrinho)</h4>
+                <div class="stack">
+                  <div class="line"><span class="muted">Recebedor</span><span id="pixRecebedor" class="mono"></span></div>
+                  <div class="line"><span class="muted">Cidade</span><span id="pixCidade" class="mono"></span></div>
+                  <label class="muted" for="pixPayload">Copia e cola</label>
+                  <textarea id="pixPayload" class="mono" rows="3" readonly></textarea>
+                  <div class="flex">
+                    <button class="btn secondary" onclick="copiarPix()">Copiar código PIX</button>
+                  </div>
+                  <small class="muted">* O valor é atualizado conforme o carrinho.</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex">
+              <div style="flex:1">
+                <label for="tipo">Receber como</label>
+                <select id="tipo">
+                  <option>Retirar</option>
+                  <option>Entrega</option>
+                </select>
+              </div>
+              <div style="flex:2">
+                <label for="quando">Horário (hoje)</label>
+                <input id="quando" type="time" value="15:00"/>
+              </div>
+            </div>
+            <div>
+              <label for="obs">Observações</label>
+              <textarea id="obs" rows="3" placeholder="Ex.: Sem canudo, portaria 3, toca campainha..."></textarea>
+            </div>
+            <div class="flex">
+              <button class="btn" onclick="enviarWhatsApp()">Finalizar pelo WhatsApp</button>
+              <button class="btn secondary" onclick="limpar()">Limpar</button>
+            </div>
+            <div class="muted">Pagamento: PIX, dinheiro ou cartão (na entrega/retirada).</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:26px">
+      <div class="content">
+        <h3>Sobre o projeto</h3>
+        <p>Este é um projeto educativo com a marca <strong>MPX</strong> para ensinar empreendedorismo ao Henrique. Ele aprende a fazer contas, atender clientes, organizar pedidos e cuidar da qualidade. Toda sugestão é bem-vinda! 💡</p>
+        <div class="flex">
+          <div class="pill"><strong>Qualidade</strong> <small>ingredientes selecionados</small></div>
+          <div class="pill"><strong>Segurança</strong> <small>higiene rigorosa</small></div>
+          <div class="pill"><strong>Impacto</strong> <small>aprendizado real</small></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer container">
+      <div class="credits">© <span id="ano"></span> MPX Lemonade • Piracicaba/SP • Feito com ❤ por um pequeno grande empreendedor</div>
+    </footer>
+  </main>
+
+  <script>
+    // CONFIGURAÇÕES RÁPIDAS
+    const WHATSAPP_NUMERO = '55 19 99667-1143'; // confirmado
+    const PRECOS = {
+      'Tradicional': { 300:6, 500:9, 1000:16 },
+      'Morango':     { 300:8, 500:12, 1000:22 },
+      'Maracujá':    { 300:8, 500:12, 1000:22 },
+      'Hortelã':     { 300:7, 500:11, 1000:20 }
+    };
+
+    // PIX dinâmico (copia e cola padrão BR Code)
+    const PIX = {
+      chave: '+5519996671143', // fornecida pelo Jorge (telefone), normalizada
+      recebedor: 'HENRIQUE LIMONADAS S/A',
+      cidade: 'PIRACICABA'
+    };
+
+    const lista = [];
+    const fmt = (v)=> v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+    const el = (id)=> document.getElementById(id);
+
+    function hojeStr(){
+      const d = new Date();
+      const opts = {weekday:'long', day:'2-digit', month:'2-digit'};
+      return d.toLocaleDateString('pt-BR', opts);
+    }
+
+    function renderLista(){
+      const ul = el('lista');
+      ul.innerHTML = '';
+      let subtotal = 0;
+      lista.forEach((it, i)=>{
+        subtotal += it.total;
+        const row = document.createElement('div');
+        row.className = 'line';
+        row.innerHTML = `
+          <span>${it.qtd}× ${it.sabor} ${it.tamanho}ml <span class="muted">(${it.acucar}, ${it.gelo})</span></span>
+          <span>${fmt(it.total)} <button title="remover" style="margin-left:8px;background:none;border:0;color:#ef4444;cursor:pointer" onclick="remover(${i})">×</button></span>
+        `;
+        ul.appendChild(row);
+      });
+      el('subtotal').innerHTML = `<strong>${fmt(subtotal)}</strong>`;
+      el('itensCount').textContent = lista.length + (lista.length===1? ' item':' itens');
+      atualizarProgresso(subtotal);
+      salvarVendasHoje(subtotal);
+      atualizarPix(subtotal);
+    }
+
+    function adicionar(){
+      const sabor = el('sabor').value;
+      const tamanho = parseInt(el('tamanho').value, 10);
+      const qtd = Math.max(1, parseInt(el('qtd').value || '1', 10));
+      const acucar = el('acucar').value;
+      const gelo = el('gelo').value;
+      const precoUnit = PRECOS[sabor][tamanho];
+      const total = precoUnit * qtd;
+      lista.push({sabor,tamanho,qtd,acucar,gelo,total});
+      renderLista();
+    }
+
+    function remover(i){ lista.splice(i,1); renderLista(); }
+    function limpar(){ lista.splice(0, lista.length); renderLista(); }
+
+    function enviarWhatsApp(){
+      if(!lista.length){ alert('Adicione itens ao carrinho.'); return; }
+      const nome = (el('nome').value || 'Cliente');
+      const tipo = el('tipo').value;
+      const quando = el('quando').value || 'hoje';
+      const obs = el('obs').value || '-';
+      const subtotal = lista.reduce((s,i)=> s+i.total, 0);
+      const itens = lista.map(i=> `${i.qtd}x ${i.sabor} ${i.tamanho}ml (${i.acucar}, ${i.gelo}) — ${fmt(i.total)}`).join('%0A');
+      const msg = `*MPX Lemonade*%0A${nome} quer fazer um pedido:%0A%0A${itens}%0A%0ASubtotal: *${fmt(subtotal)}*%0AReceber: *${tipo}*%0AHorário: *${quando}*%0AObs.: ${obs}`;
+      const numero = WHATSAPP_NUMERO.replace(/\D/g,'');
+      const url = `https://wa.me/${numero}?text=${msg}`;
+      window.open(url, '_blank');
+      registrarVenda(subtotal);
+      gerarPix(subtotal); // gera o PIX na hora
+    }
+
+    // Dashboard simples — meta do dia e vendido hoje
+    const KEY_DIA = 'mpx_lemonade_day';
+    const KEY_VENDIDO = 'mpx_lemonade_vendido';
+    const META_DIA = 150; // R$ meta sugerida
+
+    function diaAtualChave(){ return new Date().toISOString().slice(0,10); }
+
+    function carregarVendasHoje(){
+      const hoje = diaAtualChave();
+      const salvoDia = localStorage.getItem(KEY_DIA);
+      if(salvoDia !== hoje){
+        localStorage.setItem(KEY_DIA, hoje);
+        localStorage.setItem(KEY_VENDIDO, '0');
+        return 0;
+      }
+      return parseFloat(localStorage.getItem(KEY_VENDIDO) || '0');
+    }
+
+    function salvarVendasHoje(){
+      const vendido = carregarVendasHoje();
+      el('vendidoHoje').textContent = fmt(vendido);
+      atualizarProgresso(vendido);
+    }
+
+    function registrarVenda(valor){
+      const vendido = carregarVendasHoje() + valor;
+      localStorage.setItem(KEY_VENDIDO, String(vendido));
+      el('vendidoHoje').textContent = fmt(vendido);
+      atualizarProgresso(vendido);
+    }
+
+    function atualizarProgresso(vendido){
+      const p = Math.min(100, Math.round((vendido / META_DIA)*100));
+      el('prog').textContent = p + '%';
+    }
+
+    // ==== PIX helpers (copia e cola BR Code) ====
+    function emv(id, value){ return id + String(value.length).padStart(2,'0') + value; }
+    function crc16(str){
+      let crc = 0xFFFF;
+      for (let i=0; i<str.length; i++){
+        crc ^= str.charCodeAt(i) << 8;
+        for (let j=0; j<8; j++){
+          crc = (crc & 0x8000) ? (crc << 1) ^ 0x1021 : (crc << 1);
+          crc &= 0xFFFF;
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4,'0');
+    }
+    function gerarPix(valor){
+      const gui = emv('00','BR.GOV.BCB.PIX');
+      const chave = emv('01', PIX.chave);
+      const me = emv('26', gui + chave);
+      const merchant = emv('59', PIX.recebedor.substring(0,25).toUpperCase()) + emv('60', PIX.cidade.substring(0,15).toUpperCase());
+      const transacao = emv('54', valor.toFixed(2));
+      const payloadSemCRC = emv('00','01') + emv('01','12') + me + emv('52','0000') + emv('53','986') + transacao + merchant + emv('62', emv('05','***')) + '6304';
+      const payload = payloadSemCRC + crc16(payloadSemCRC);
+      const area = document.getElementById('pixPayload');
+      const recebedor = document.getElementById('pixRecebedor');
+      const cidade = document.getElementById('pixCidade');
+      if(area){ area.value = payload; }
+      if(recebedor){ recebedor.textContent = PIX.recebedor; }
+      if(cidade){ cidade.textContent = PIX.cidade; }
+      try{
+        navigator.clipboard.writeText(payload);
+        alert(`Código PIX (copia e cola) gerado e copiado! Valor: R$ ${valor.toFixed(2)}`);
+      }catch(e){
+        alert('Código PIX gerado. Copie do campo \"Copia e cola\".');
+      }
+    }
+
+    // iniciar
+    document.addEventListener('DOMContentLoaded', ()=>{
+      document.getElementById('hoje').textContent = hojeStr();
+      document.getElementById('ano').textContent = new Date().getFullYear();
+      document.getElementById('metaDia').textContent = fmt(META_DIA);
+      const vendido = carregarVendasHoje();
+      document.getElementById('vendidoHoje').textContent = fmt(vendido);
+      atualizarProgresso(vendido);
+      gerarPix(0); // inicializa campo com 0
+    });
+  </script>
+</body>
+</html>
